@@ -1,48 +1,320 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prethiv Raj</title>
-<meta name="description" content="Portfolio of Prethiv Raj — BIM">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Prethiv Raj — Structural BIM Modeler</title>
+<meta name="description" content="Prethiv Raj, Structural BIM Modeler. Revit 2025, family and template creation, central files, ACC basics, Navisworks clash coordination, CADBIM live projects in Dubai and Saudi Arabia. Based in Kanyakumari, open to relocate across India and the UAE."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#172033;background:#f4f7fb;line-height:1.6}
-header{background:linear-gradient(135deg,#0b2447,#176b87);color:#fff;padding:72px 24px;text-align:center}
-h1{margin:0;font-size:3rem}header p{font-size:1.25rem;margin:12px 0 0}
-main{max-width:960px;margin:auto;padding:36px 20px 56px}
-section{background:#fff;border-radius:16px;padding:28px;margin:0 0 22px;box-shadow:0 8px 28px rgba(11,36,71,.08)}
-h2{color:#0b2447;margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#eef5f9;border-radius:12px;padding:18px}.card h3{margin-top:0;color:#176b87}
-a{color:#176b87;font-weight:bold}footer{text-align:center;padding:24px;color:#526071}
+:root{--bg:#07090c;--panel:#0d1117;--panel2:#10161f;--line:#1e2836;--ink:#eef2f7;--mut:#93a1b3;--blue:#4a8cff;--orange:#ff5a3c;--paper:#e9ebe4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+a{color:inherit}button{font:inherit;cursor:pointer;min-height:36px}
+.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,36px);background:rgba(7,9,12,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(30,40,54,.7)}
+nav .brand{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;letter-spacing:.08em;font-size:1rem;text-decoration:none}
+nav .links{display:flex;gap:clamp(12px,2.5vw,30px)}nav .links a{text-decoration:none;font-family:"IBM Plex Mono";font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 2px}
+nav a:hover{color:var(--blue)}
+/* HERO scroll-build */
+.hero-wrap{height:100svh;min-height:660px;position:relative}
+.hero{position:relative;height:100%;overflow:hidden;background:var(--bg)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:68% 42%;display:block}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,12,.92) 0,rgba(7,9,12,.72) 34%,rgba(7,9,12,.18) 62%,rgba(7,9,12,.28) 100%),linear-gradient(0deg,var(--bg) 0,rgba(7,9,12,0) 26%),linear-gradient(180deg,rgba(7,9,12,.55) 0,rgba(7,9,12,0) 22%)}
+.scroll-hint{position:absolute;right:clamp(16px,3vw,36px);bottom:7vh;z-index:3;color:#c3cedd;text-align:right;text-shadow:0 1px 12px rgba(0,0,0,.9)}
+.hero-name{position:absolute;left:clamp(14px,2vw,28px);bottom:8vh;z-index:3}
+.hero-name h1{margin:0;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;line-height:.86;text-transform:uppercase;font-size:clamp(4.2rem,13.5vw,12.5rem);letter-spacing:.005em;text-shadow:0 2px 28px rgba(0,0,0,.75)}
+.hero-name .outline{display:block;color:var(--blue)}
+.hero-sub{margin-top:18px;max-width:430px;color:#c3cedd;font-size:1.02rem;line-height:1.55;background:rgba(7,9,12,.78);padding:12px 14px;border-radius:12px}.hero-sub b{color:var(--ink)}
+.avail{position:absolute;top:78px;right:clamp(16px,3vw,36px);z-index:3;text-align:right}
+.avail .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:rgba(13,17,23,.8);border-radius:999px;padding:9px 14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 4px rgba(53,208,127,.18)}
+.avail p{color:var(--mut);margin:10px 2px 0}
+.hero-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;max-width:560px}.hero-facts span{border:1px solid var(--line);background:rgba(13,17,23,.88);border-radius:999px;padding:8px 13px;font-size:.86rem;color:var(--ink)}.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hero-cta a{text-decoration:none;font-weight:600;border-radius:999px;padding:12px 20px;background:var(--blue);color:#fff}.hero-cta a.ghost{background:rgba(13,17,23,.88);border:1px solid var(--line);color:var(--ink)}
+main{position:relative;z-index:2;background:var(--bg)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+.statement{padding:clamp(70px,11vw,140px) 0 50px}
+.statement h2{font-weight:500;font-size:clamp(1.9rem,4.4vw,3.6rem);line-height:1.16;letter-spacing:-.015em;max-width:920px;margin:0}
+.statement h2 .b{color:var(--blue)}.statement h2 .g{color:#7e8b9d}
+.creds{display:flex;flex-wrap:wrap;gap:14px 38px;margin-top:38px;color:var(--mut)}
+/* bento */
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;padding:30px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card .k{color:var(--mut)}
+.card .num{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;line-height:.95;margin:14px 0 12px;font-size:clamp(3rem,6vw,5.2rem)}
+.card p{color:var(--mut);line-height:1.55;margin:0}
+.clash{grid-row:span 2}.clash .num{color:var(--orange);font-size:clamp(5rem,10vw,8.5rem)}
+.clash .resolved{color:var(--blue);margin-top:22px}
+.bar-track{height:8px;background:#1c2533;border-radius:99px;margin-top:26px;overflow:hidden}.bar-fill{height:100%;width:0;background:var(--orange);border-radius:99px;transition:width 1.4s ease}
+.blue{color:var(--blue)}
+.marquee{margin:34px 0 0;border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:22px}
+.marquee .track{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;margin:0;padding:0}
+.marquee li{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;font-size:clamp(1.05rem,2.4vw,1.5rem);line-height:1.15;white-space:nowrap;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:10px 18px}
+.marquee li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:10px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:560px){.marquee{padding:16px}.marquee .track{justify-content:flex-start}.marquee li{font-size:1rem;padding:9px 14px}}
+/* work */
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:clamp(70px,10vw,120px) 0 34px;flex-wrap:wrap}
+.sec-head h2{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(3rem,8vw,6.4rem);margin:0}
+.sec-head p{color:var(--mut);max-width:340px;line-height:1.55;margin:0}
+.projects{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.proj{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--panel);display:flex;flex-direction:column}
+.proj .visual{background:var(--paper);min-height:260px;display:grid;place-items:center;padding:26px}
+.proj .visual svg{width:100%;max-width:430px;height:auto}
+.proj .visual.photo{padding:0;overflow:hidden}
+.proj .visual.photo img{width:100%;height:100%;min-height:260px;max-height:340px;object-fit:cover;display:block}
+.proj .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal-btn{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel2);padding:0;text-align:left;color:inherit;width:100%}
+.gal-btn img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;background:var(--paper)}
+.gal-btn span{display:block;padding:9px 11px;font-size:.8rem;line-height:1.4;color:var(--mut)}
+.gal-btn b{color:var(--ink);display:block;font-size:.84rem}
+.gal-btn:hover{border-color:var(--blue)}
+.clash .breakdown{margin-top:14px;color:var(--mut);font-size:.92rem;line-height:1.6}
+.clash .breakdown b{color:var(--ink)}
+.proj .body{padding:26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.proj .no{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;font-size:4.4rem;line-height:.9;color:transparent;-webkit-text-stroke:1.6px var(--blue)}
+.proj h3{font-family:Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:1.9rem;line-height:1.05;margin:0}
+.proj .loc{color:var(--mut)}
+.pill{align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-family:"IBM Plex Mono";font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:8px}
+.proj .desc{color:var(--mut);line-height:1.6;margin:0}
+.proj .more{display:none;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);line-height:1.65}
+.proj.open .more{display:block}.proj .more b{color:var(--ink)}
+.proj .toggle{margin-top:auto;display:flex;justify-content:space-between;align-items:center;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);padding:16px 0 2px;font-family:"IBM Plex Mono";letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+.proj .toggle .arr{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:1.05rem;transition:transform .3s}
+.proj.open .toggle .arr{transform:rotate(45deg)}
+/* samples */
+.samples{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.sample{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);padding:0;text-align:left;color:inherit;width:100%}
+.sample img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;filter:saturate(.85)}
+.sample figcaption,.sample .cap{padding:16px 18px}.sample .cap b{display:block;margin-bottom:5px}.sample .cap span{color:var(--mut);font-size:.92rem;line-height:1.5;display:block}
+.note{color:var(--mut);margin-top:16px;line-height:1.6;max-width:760px}
+/* process + skills */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{border-top:2px solid var(--line);padding-top:20px}.step .n{color:var(--blue);font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;font-size:1.6rem}
+.step h3{margin:10px 0 8px;font-size:1.1rem}.step p{color:var(--mut);line-height:1.6;margin:0}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skill{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.skill h3{margin:0 0 8px;font-size:1.12rem}.skill p{color:var(--mut);line-height:1.6;margin:0}
+.skill .lvl{color:var(--blue);margin-bottom:14px;display:block}
+/* experience */
+.timeline{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:210px 1fr 1.2fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.job .when{color:var(--mut)}.job h3{margin:0 0 6px;font-size:1.15rem}.job .org{color:var(--blue)}
+.job p{color:var(--mut);line-height:1.65;margin:0}
+/* contact */
+.contact{padding:clamp(80px,12vw,150px) 0 60px;text-align:left}
+.contact h2{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(3.4rem,10vw,8rem);margin:0 0 18px}
+.contact h2 .outline{color:var(--blue)}
+.contact p{color:var(--mut);line-height:1.65;max-width:620px;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:999px;padding:14px 24px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:var(--panel);color:var(--ink);min-height:48px}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn:hover{border-color:var(--blue)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut)}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(3,5,8,.94);z-index:100;display:none;place-items:center;padding:20px}
+.lb.open{display:grid}.lb img{max-width:min(1100px,96vw);max-height:84svh;border-radius:12px}
+.lb button{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#fff;font-size:1.2rem}
+.toast{position:fixed;left:50%;bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#fff;color:#0a0d12;padding:12px 20px;border-radius:999px;font-weight:600;z-index:120;transition:transform .35s}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.bento{grid-template-columns:1fr 1fr}.clash{grid-column:span 2}.projects,.samples,.skills{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.job{grid-template-columns:1fr;gap:8px}}
+@media(max-width:560px){.proj .gallery{grid-template-columns:1fr 1fr}nav .brand{font-size:.85rem;letter-spacing:.05em}nav .links{gap:10px}nav .links a:nth-child(2){display:none}.hero-wrap{min-height:720px}.hero-name{bottom:13vh}.scroll-hint{display:none}.hero-name h1{font-size:4.6rem}.hero-bg img{object-position:58% 30%}.hero-bg::after{background:linear-gradient(0deg,rgba(7,9,12,.96) 0,rgba(7,9,12,.78) 38%,rgba(7,9,12,.12) 68%,rgba(7,9,12,.35) 100%)}.avail{top:66px}.bento,.steps{grid-template-columns:1fr}.clash{grid-column:auto}.hero-sub{font-size:.95rem;max-width:300px}}
 </style>
 </head>
 <body>
-<header>
-<h1>Prethiv Raj</h1>
-<p>Building Information Modelling (BIM) Portfolio</p>
-</header>
-<main>
-<section>
-<h2>About Prethiv Raj</h2>
-<p>Welcome to the portfolio of Prethiv Raj. This site presents an interest in Building Information Modelling (BIM), digital construction, coordinated design information and clear project documentation.</p>
-</section>
-<section>
-<h2>BIM 299</h2>
-<p>BIM 299 is featured as part of this portfolio as a focus for developing practical BIM knowledge, model-based workflows and an understanding of how accurate digital information supports design and construction.</p>
-</section>
-<section>
-<h2>Portfolio Focus</h2>
-<div class="grid">
-<div class="card"><h3>BIM Modelling</h3><p>Creating and organising model information for clear, coordinated project outcomes.</p></div>
-<div class="card"><h3>Coordination</h3><p>Supporting collaboration through shared information, review and issue resolution.</p></div>
-<div class="card"><h3>Documentation</h3><p>Presenting project information clearly through drawings, schedules and digital records.</p></div>
+<nav><a class="brand" href="#top">PRETHIV&nbsp;RAJ</a><div class="links"><a href="#work">Work</a><a href="#process">Process</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+
+<div class="hero-wrap" id="top">
+ <section class="hero" aria-label="Introduction">
+  <div class="hero-bg" aria-hidden="true"><img src="assets/hero-futuristic-revit.webp" alt=""/></div>
+  <div class="avail"><span class="badge mono"><span class="dot"></span>Open to BIM roles</span><p class="mono">Kanyakumari, IN</p></div>
+  <div class="hero-name"><h1>Prethiv<span class="outline">Raj</span></h1>
+   <p class="hero-sub"><b>Structural BIM Modeler.</b> Revit models built from drawings and markups, coordinated in Navisworks — trained on live projects in Dubai and Saudi Arabia.</p><div class="hero-cta"><a href="#work">View my work</a><a class="ghost" href="#contact">Contact me</a></div></div>
+  <div class="scroll-hint mono">Scroll for work, skills &amp; experience ↓</div>
+ </section>
 </div>
-</section>
-<section>
-<h2>Contact</h2>
-<p>For enquiries, contact Prethiv Raj at <a href="mailto:prethiv111420@gmail.com">prethiv111420@gmail.com</a>.</p>
-</section>
+
+<main>
+<div class="wrap">
+ <section class="statement">
+  <h2>I build structural models in <span class="b">Revit</span>, check them for clashes, and issue clean sheets — <span class="g">with site experience behind every model.</span></h2>
+  <div class="creds mono"><span>B.E. Civil — Amrita College, Anna University</span><span>PG Diploma, Structural BIM — CADBIM Trivandrum, 2026</span><span>Revit 2025</span></div>
+
+  <div class="bento">
+   <article class="card clash"><div class="k mono">Clash coordination · Navisworks</div><div class="num"><span data-count="299">299</span></div>
+    <p>Clashes found and resolved during my CADBIM internship — checked, reported, fixed in the model and re-verified before issue.</p>
+    <p class="breakdown">Floor vs Column <b>195</b> · Framing vs Column <b>84</b> · Framing vs Floor <b>20</b></p>
+    <div class="bar-track"><div class="bar-fill" id="clashBar"></div></div>
+    <div class="resolved mono">299 found · 299 resolved</div></article>
+   <article class="card"><div class="k mono">BIM internship</div><div class="num blue">3<span style="font-size:.45em"> mo</span></div><p>Aug–Nov 2026 at CADBIM Trivandrum, working on live Gulf projects as a BIM intern.</p></article>
+   <article class="card"><div class="k mono">Live projects</div><div class="num">4</div><p>Multi-storey commercial and a hotel in Dubai, a hospital in Saudi Arabia, and a substation in the UAE.</p></article>
+   <article class="card"><div class="k mono">Project regions</div><div class="num" style="font-size:clamp(2.4rem,4.6vw,3.8rem)">UAE·KSA</div><p>Models coordinated to project requirements, exchanged in IFC, with RFIs and transmittals tracked.</p></article>
+   <article class="card"><div class="k mono">Before BIM — civil site</div><div class="num" style="font-size:clamp(2.4rem,4.6vw,3.8rem)">2y 8m</div><p>Total civil experience on site at L&amp;T Kudankulam, CCCL Chennai and Ridh Engineering — separate from my BIM experience.</p></article>
+  </div>
+
+  <div class="marquee"><ul class="track" id="mq" aria-label="Core BIM skills"></ul></div>
+ </section>
+
+ <section id="work">
+  <div class="sec-head"><h2>Selected<br/>Work</h2><p>Four live CADBIM projects I contributed to as a BIM intern. Open any one for the scope and what I did.</p></div>
+  <div class="projects" id="projects"></div>
+ </section>
+
+ <section>
+  <div class="sec-head"><h2>Model<br/>Samples</h2><p>My own Revit architectural modelling work. Tap any image to view it larger.</p></div>
+  <div class="samples">
+   <button class="sample" data-full="assets/residential-villa-model.jpg"><img src="assets/residential-villa-model.jpg" alt="Revit 3D model of a G+1 residential villa with pitched roof, compound wall, entrance gate, guard room and landscaped plot"/><span class="cap"><b>G+1 residential villa — architectural model</b><span>Two-storey villa with pitched roof, compound wall, entrance gate and landscaped plot, modelled in Revit Architecture.</span></span></button>
+   <button class="sample" data-full="assets/architectural-house-model.webp"><img src="assets/architectural-house-model.webp" alt="Revit 3D model of a house interior with walls, staircase, doors and entrance steps"/><span class="cap"><b>House — architectural model</b><span>Walls, staircase, doors and entrance steps modelled in Revit Architecture, shown in 3D cutaway.</span></span></button>
+   <button class="sample" data-full="assets/architectural-mass-model.webp"><img src="assets/architectural-mass-model.webp" alt="Revit massing model with a curved roof form and glazed facade"/><span class="cap"><b>Curved-roof massing study</b><span>Concept mass with a sweeping curved roof and glazed front, explored in Revit.</span></span></button>
+   <button class="sample" data-full="assets/architectural-detail-model.webp"><img src="assets/architectural-detail-model.webp" alt="Revit detail model of a slatted gate with balusters"/><span class="cap"><b>Gate detail model</b><span>Slatted gate panel with balusters, modelled as a detailed component study.</span></span></button>
+  </div>
+  <p class="note">The multi-storey commercial building, hotel, hospital and substation views above are from my CADBIM internship work. These samples are my own work and can be shared in full, with more screenshots, on request.</p>
+ </section>
+
+ <section id="process">
+  <div class="sec-head"><h2>How I<br/>Work</h2><p>A simple, checkable routine — the same one I followed on the internship projects.</p></div>
+  <div class="steps">
+   <div class="step"><div class="n">01</div><h3>Read the drawings</h3><p>Study the 2D set, markups and project requirements first, and raise questions early instead of guessing in the model.</p></div>
+   <div class="step"><div class="n">02</div><h3>Model in Revit</h3><p>Build architectural and structural elements in Revit 2025 — levels, grids, walls, floors, columns and beams placed to the drawings, with families, templates and central files set up for team work.</p></div>
+   <div class="step"><div class="n">03</div><h3>Coordinate &amp; clash-check</h3><p>Federate models in Navisworks Manage, run clash tests, resolve what is mine to fix and report the rest clearly.</p></div>
+   <div class="step"><div class="n">04</div><h3>Issue clean output</h3><p>Set up sheets and schedules, export IFC, and keep RFIs and transmittals tracked so nothing goes out untracked.</p></div>
+  </div>
+ </section>
+
+ <section>
+  <div class="sec-head"><h2>Skills</h2><p>Honest levels, as they stand today — intermediate and improving with every project.</p></div>
+  <div class="skills">
+   <article class="skill"><span class="lvl mono">Intermediate · 2025</span><h3>Revit Architecture &amp; Structure</h3><p>Structural and architectural modelling from drawings, views, sheets and schedules.</p></article>
+   <article class="skill"><span class="lvl mono">Coordination</span><h3>Navisworks Manage</h3><p>Model federation and clash detection — 299 clashes found and resolved on internship projects.</p></article>
+   <article class="skill"><span class="lvl mono">Scan-to-BIM</span><h3>ReCap Pro</h3><p>Working with point clouds to support as-built modelling.</p></article>
+   <article class="skill"><span class="lvl mono">Drafting</span><h3>AutoCAD</h3><p>2D drawings and drawing checks, used on site roles and alongside Revit.</p></article>
+   <article class="skill"><span class="lvl mono">Exchange</span><h3>IFC</h3><p>Exporting and checking models for coordination with other disciplines.</p></article>
+   <article class="skill"><span class="lvl mono">Documentation</span><h3>RFIs &amp; Transmittals</h3><p>Raising queries and tracking issued information so the record stays clean.</p></article>
+   <article class="skill"><span class="lvl mono">Revit families</span><h3>Family Creation</h3><p>Creating and modifying Revit families for project elements, with parameters set up for scheduling and reuse.</p></article>
+   <article class="skill"><span class="lvl mono">Project setup</span><h3>Templates &amp; Central Files</h3><p>Project template creation and central file setup for workshared, multi-user Revit models.</p></article>
+   <article class="skill"><span class="lvl mono">Collaboration</span><h3>Autodesk Construction Cloud</h3><p>ACC basics — uploading, viewing and sharing models and drawings for team coordination.</p></article>
+  </div>
+ </section>
+
+ <section id="experience">
+  <div class="sec-head"><h2>Experience</h2><p>BIM fresher with a civil site background — I know how drawings get built, not just modelled.</p></div>
+  <div class="timeline">
+   <div class="job"><div class="when mono">Aug – Nov 2026</div><div><h3>BIM Intern</h3><span class="org">CADBIM, Trivandrum</span></div><p>Structural BIM modelling on live projects in Dubai and Saudi Arabia — commercial, hospitality and healthcare buildings, from fabrication-stage modelling through to as-built support. Clash coordination in Navisworks, sheets, schedules and IFC exchange.</p></div>
+   <div class="job"><div class="when mono">Dec 2025 – Apr 2026</div><div><h3>Civil Site Engineer</h3><span class="org">CCCL, Chennai</span></div><p>Site execution and supervision, reading drawings against work on the ground and coordinating day-to-day progress.</p></div>
+   <div class="job"><div class="when mono">Sep 2023 – Dec 2025</div><div><h3>Junior Engineer</h3><span class="org">L&amp;T, Kudankulam</span></div><p>Over two years on a major industrial site — execution, quality checks and drawing-based coordination with the site team.</p></div>
+   <div class="job"><div class="when mono">Jul – Sep 2023</div><div><h3>Graduate Engineer Trainee</h3><span class="org">Ridh Engineering, Chennai</span></div><p>First site role after graduation, learning execution and documentation on live work.</p></div>
+   <div class="job"><div class="when mono">2019 – 2023 · 2026</div><div><h3>Education</h3><span class="org">B.E. Civil · PG Diploma Structural BIM</span></div><p>B.E. Civil Engineering, Amrita College (Anna University), 2019–2023. PG Diploma in Structural BIM, CADBIM Trivandrum, 2026.</p></div>
+  </div>
+ </section>
+
+ <section class="contact" id="contact">
+  <h2>Let's<br/><span class="outline">Talk</span></h2>
+  <p>I am looking for my first BIM Modeler / BIM Engineer role. Based in Kanyakumari and open to relocation.</p>
+  <div class="cta">
+   <a class="btn primary" href="mailto:prethiv111420@gmail.com?subject=BIM%20Modeler%20role%20—%20Prethiv%20Raj">Email me</a>
+   <a class="btn" href="tel:+918754111420">+91 87541 11420</a>
+   <a class="btn" href="https://www.linkedin.com/in/prethiv111420" target="_blank" rel="noopener">LinkedIn ↗</a>
+   <button class="btn" id="copyEmail" type="button">Copy email</button>
+  </div>
+ </section>
+ <footer><span class="mono">Prethiv Raj — Structural BIM Modeler</span><span class="mono">Kanyakumari, Tamil Nadu · 2026</span></footer>
+</div>
 </main>
-<footer>Prethiv Raj</footer>
+
+<div class="lb" id="lb" role="dialog" aria-label="Model sample enlarged"><button id="lbClose" aria-label="Close">✕</button><img id="lbImg" alt="Enlarged Revit model sample"/></div>
+<div class="toast" id="toast">Email copied</div>
+
+<script>
+/* skills strip — static, fully visible, nothing half-cut */
+(function(){var items=["Revit Structure","Revit Family Creation","Templates","Central Files","ACC Basics","Navisworks","Clash Detection","Revit Architecture","Scan-to-BIM","Sheets & Schedules","IFC Exchange","AutoCAD"];
+document.getElementById("mq").innerHTML=items.map(function(t){return "<li>"+t+"</li>"}).join("");})();
+
+/* projects */
+var projects=[
+ {no:"01",title:"Multi-Storey Commercial Building",loc:"Dubai, UAE",pill:"Structural modelling",seed:1,
+  desc:"Structural model of a multi-storey commercial building, built up from the issued drawings during my CADBIM internship. Tap any image below to view it larger.",
+  images:[
+   {src:"assets/commercial-structural-3d.jpg",title:"Structural 3D model",cap:"Columns, walls and slab in Revit Structure",alt:"Revit 3D structural model of the multi-storey commercial building showing columns, walls, slab openings and grid lines"},
+   {src:"assets/commercial-structural-plan.jpg",title:"Structural plan sheet",cap:"Foundation / structural plan with schedules",alt:"Structural plan drawing sheet for the multi-storey commercial building with grid, column positions and schedule tables"},
+   {src:"assets/commercial-column-schedule.jpg",title:"Column schedule",cap:"Type marks, levels and counts from the model",alt:"Structural column schedule table listing column type marks, top and base levels and counts"}],
+  more:"<b>What I did:</b> modelled structural elements in Revit Structure from the 2D set, set up views and sheets, and checked my model against the architectural model in Navisworks.<br/><b>Tools:</b> Revit 2025 · Navisworks Manage · IFC"},
+ {no:"02",title:"Hotel",loc:"Dubai, UAE",pill:"Hospitality · Structural modelling",seed:2,
+  desc:"Hospitality project in Dubai — structural modelling support as the design developed toward fabrication stage, including the curved steel roof structure. Tap any image below to view it larger.",
+  images:[
+   {src:"assets/hotel-curved-roof-3d.jpg",title:"Curved roof — 3D model",cap:"Steel roof framing over the curved hospitality building",alt:"Revit 3D model of the hotel showing the sweeping curved steel roof framing over dark structural walls"},
+   {src:"assets/hotel-steel-connection.jpg",title:"Steel connection detail",cap:"Bolted end-plate beam connections in the roof frame",alt:"Close-up of bolted steel beam connections with end plates in the hotel curved roof structure"},
+   {src:"assets/hotel-interior-structure.jpg",title:"Interior structure",cap:"Curved roof framing and walls from inside",alt:"Interior 3D view of the hotel showing curved steel roof framing above structural walls and openings"},
+   {src:"assets/hotel-roof-section.jpg",title:"Roof section",cap:"Curved roof profile, levels and reinforcement notes",alt:"Section drawing of the hotel curved roof showing roof levels, plate and metal stud layer notes and reinforcement callouts"},
+   {src:"assets/hotel-plan-sheet.jpg",title:"Plan sheet",cap:"Fan-shaped floor plan with detail sections",alt:"Plan drawing sheet of the fan-shaped hotel floor plate with radial grids and detail section views below"}],
+  more:"<b>What I did:</b> contributed structural modelling, updated the model as revisions came in, and helped keep sheets and schedules in step with the model.<br/><b>Tools:</b> Revit 2025 · AutoCAD · Navisworks Manage"},
+ {no:"03",title:"Hospital, As-Built",loc:"Saudi Arabia",pill:"Healthcare · Fabrication to as-built",seed:3,
+  desc:"Healthcare project in Saudi Arabia, supported from fabrication-stage modelling through to the as-built model — where most of my clash coordination happened. Tap any image below to view it larger.",
+  images:[
+   {src:"assets/hospital-site-model.jpg",title:"Site model",cap:"Hospital building, canopy, plaza and landscape in 3D",alt:"3D site model of the hospital building showing the flat roof, steel canopy, circular plaza and amphitheatre steps"},
+   {src:"assets/hospital-clash-matrix.jpg",title:"Clash detection matrix",cap:"Discipline-by-discipline clash test matrix",alt:"Clash detection matrix spreadsheet mapping architectural, structural and mechanical element clash tests"},
+   {src:"assets/hospital-clash-report.jpg",title:"Clash report — Framing v/s Column",cap:"84 clashes, all resolved",alt:"Navisworks clash report for framing versus column showing 84 clashes resolved with clash locations and element details"},
+   {src:"assets/hospital-elevation-isometric.jpg",title:"Elevation &amp; isometric sheet",cap:"Front elevation with isometric structural view",alt:"Drawing sheet showing the hospital front elevation above an isometric view of the structural model"},
+   {src:"assets/hospital-rebar-details.jpg",title:"Rebar detail sheet",cap:"Typical mat and column plans, section A-A",alt:"Reinforcement detail sheet with typical mat plans, column typical plans C1 to C4 and section A-A"},
+   {src:"assets/hospital-model-checker.jpg",title:"Model Checker report",cap:"Autodesk Model Checker — 100% pass",alt:"Autodesk Model Checker for Revit report showing 100 percent pass across the model best-practice checks"},
+   {src:"assets/hospital-clash-detective.jpg",title:"Clash Detective results",cap:"195 + 84 + 20 — 299 clashes resolved",alt:"Navisworks Clash Detective results showing floor versus column 195, framing versus column 84, framing versus floor 20, all resolved"},
+   {src:"assets/hospital-asbuilt-model.jpg",title:"As-built structural model",cap:"Frame, roof slab, canopy and link structure",alt:"Isometric as-built structural model of the hospital showing columns, framing, roof slab, canopy and link structure"}],
+  more:"<b>What I did:</b> as-built model updates from site information, Scan-to-BIM support with ReCap Pro, and clash detection in Navisworks — part of the 299 clashes I found and resolved across the internship.<br/><b>Tools:</b> Revit 2025 · Navisworks Manage · ReCap Pro"},
+ {no:"04",title:"Electrical Substation",loc:"UAE",pill:"Concrete structure",seed:4,
+  desc:"Concrete substation building in the UAE — structural modelling of the building frame and slabs. Tap any image below to view it larger.",
+  images:[
+   {src:"assets/substation-structural-3d.jpg",title:"Structural 3D model",cap:"Roof slab, walls and columns on pad footings",alt:"Revit 3D structural model of the electrical substation showing the roof slab, dark walls, columns on pad footings and external staircase"},
+   {src:"assets/substation-section.jpg",title:"Building section",cap:"Grids A–F with roof and floor levels",alt:"Section drawing of the electrical substation across grids A to F showing top of roof, roof level, floor levels and the staircase"},
+   {src:"assets/substation-structural-frame.jpg",title:"Structural frame",cap:"Walls, columns and beams before the roof slab",alt:"Revit 3D model of the substation structural frame showing walls, columns, beams and pad footings without the roof slab"}],
+  more:"<b>What I did:</b> modelled the concrete structure in Revit and prepared drawing output for review.<br/><b>Tools:</b> Revit 2025 · AutoCAD"}];
+
+function isoSVG(seed){
+ var s="",floors=2+seed,bays=3+(seed%2),ox=70,oy=215,dx=52,dy=30,dz=34;
+ function P(x,y,z){return (ox+x*dx+y*dx*0.55)+","+(oy-y*dy*0.55-z*dz)}
+ for(var f=0;f<=floors;f++){s+='<polygon points="'+P(0,0,f)+' '+P(bays,0,f)+' '+P(bays,2,f)+' '+P(0,2,f)+'" fill="rgba(20,30,45,'+(f===floors?0.16:0.05)+')" stroke="#26344a" stroke-width="1.2"/>'}
+ for(var x=0;x<=bays;x++)for(var y=0;y<=2;y++){s+='<line x1="'+P(x,y,0).split(",")[0]+'" y1="'+P(x,y,0).split(",")[1]+'" x2="'+P(x,y,floors).split(",")[0]+'" y2="'+P(x,y,floors).split(",")[1]+'" stroke="#141e2c" stroke-width="2.4"/>'}
+ for(var f2=1;f2<=floors;f2++)for(var x2=0;x2<bays;x2++){s+='<line x1="'+P(x2,0,f2).split(",")[0]+'" y1="'+P(x2,0,f2).split(",")[1]+'" x2="'+P(x2+1,0,f2).split(",")[0]+'" y2="'+P(x2+1,0,f2).split(",")[1]+'" stroke="#4a8cff" stroke-width="1.4"/>'}
+ return '<svg viewBox="0 0 440 300" role="img" aria-label="Wireframe diagram of a structural frame">'+s+'</svg>';
+}
+document.getElementById("projects").innerHTML=projects.map(function(p){
+ var visual=p.images?'<div class="visual photo"><img src="'+p.images[0].src+'" alt="'+p.images[0].alt+'"/></div>'
+  :'<div class="visual">'+isoSVG(p.seed)+'</div>';
+ var gallery=p.images?'<div class="gallery">'+p.images.map(function(im){
+   return '<button class="gal-btn" type="button" data-full="'+im.src+'" aria-label="View larger: '+im.title+'"><img src="'+im.src+'" alt="'+im.alt+'" loading="lazy"/><span><b>'+im.title+'</b>'+im.cap+'</span></button>';
+  }).join("")+'</div>':"";
+ return '<article class="proj">'+visual+'<div class="body">'
+ +'<div class="no">'+p.no+'</div><h3>'+p.title+'</h3><div class="loc mono">'+p.loc+'</div>'
+ +'<span class="pill"><i></i>'+p.pill+'</span><p class="desc">'+p.desc+'</p>'
+ +gallery
+ +'<div class="more">'+p.more+'</div>'
+ +'<button class="toggle" type="button" aria-expanded="false"><span>Open case study</span><span class="arr">+</span></button>'
+ +'</div></article>';}).join("");
+document.querySelectorAll(".proj .toggle").forEach(function(btn){
+ btn.addEventListener("click",function(){var card=btn.closest(".proj");var open=card.classList.toggle("open");
+  btn.setAttribute("aria-expanded",open);btn.querySelector("span").textContent=open?"Close case study":"Open case study";});});
+
+/* counters + clash bar */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
+ var el=e.target,target=+el.dataset.count,t0=performance.now();
+ (function tick(t){var p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)})(t0);
+ document.getElementById("clashBar").style.width="100%";})},{threshold:.4});
+document.querySelectorAll("[data-count]").forEach(function(el){io.observe(el)});
+
+/* lightbox */
+var lb=document.getElementById("lb"),lbImg=document.getElementById("lbImg");
+document.querySelectorAll(".sample,.gal-btn").forEach(function(b){b.addEventListener("click",function(){lbImg.src=b.dataset.full;var im=b.querySelector("img");lbImg.alt=im?im.alt:"Enlarged model sample";lb.classList.add("open")})});
+function closeLb(){lb.classList.remove("open")}
+document.getElementById("lbClose").addEventListener("click",closeLb);
+lb.addEventListener("click",function(e){if(e.target===lb)closeLb()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLb()});
+
+/* copy email */
+document.getElementById("copyEmail").addEventListener("click",function(){
+ var done=function(){var t=document.getElementById("toast");t.classList.add("show");setTimeout(function(){t.classList.remove("show")},2200)};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText("prethiv111420@gmail.com").then(done).catch(done)}else{done()}});
+
+</script>
 </body>
 </html>
